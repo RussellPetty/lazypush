@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+
+const { spawn } = require('child_process');
+const path = require('path');
+
+const command = process.argv[2];
+const args = process.argv.slice(3);
+
+switch (command) {
+  case 'setup':
+    // Run setup
+    const setup = spawn('node', [path.join(__dirname, 'lazypush-setup.js'), ...args], {
+      stdio: 'inherit'
+    });
+    setup.on('exit', code => process.exit(code));
+    break;
+
+  case '--version':
+  case '-v':
+    console.log('lazypush v1.0.0 🚀');
+    break;
+
+  case '--help':
+  case '-h':
+  case undefined:
+    console.log(`
+🚀 lazypush - AI-powered git workflow
+
+Usage:
+  lazypush setup          Run initial setup (choose AI provider, enter API key)
+  lazypush                Interactive file selection with fzf
+  lazypush .              Auto-select all files, confirm before push
+  lazypush !              Auto-select all and push immediately (no confirmation)
+
+  --version               Show version
+  --help                  Show this help
+
+Features:
+  • Interactive file selection with live diff preview (using fzf)
+  • AI-generated commit messages from your actual changes
+  • Automatic git initialization if not already initialized
+  • Smart upstream branch handling for first-time pushes
+  • Three workflow modes: interactive, semi-auto, full-auto
+
+Setup:
+  Run 'lazypush setup' to choose your AI provider and configure:
+  - OpenAI (GPT-5 Nano)
+  - Anthropic (Claude 4.5 Haiku)
+  - Google (Gemini 2.5 Flash)
+  - xAI (Grok 4 Fast)
+  - Ollama (Local models - completely private)
+
+After setup, the 'lazypush' shell function will be available in your terminal.
+
+Requirements:
+  • fzf (for interactive mode) - install via your package manager
+  • git (obviously!)
+  • Node.js 18+ (you already have this if you installed lazypush)
+`);
+    break;
+
+  default:
+    console.error(`
+Unknown command: ${command}
+
+The 'lazypush' command should be used directly in your shell after setup.
+If you haven't set up lazypush yet, run:
+
+  lazypush setup
+
+After setup, use it in your git repository:
+  lazypush      - Interactive mode
+  lazypush .    - Auto-select all, confirm
+  lazypush !    - Auto-select all, auto-push
+
+For help, run: lazypush --help
+`);
+    process.exit(1);
+    break;
+}

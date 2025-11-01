@@ -1,0 +1,49 @@
+{
+  "name": "lazypush",
+  "version": "1.0.0",
+  "description": "AI-powered git workflow - Interactive file selection, smart commit messages, and automatic push",
+  "main": "lazypush-cli.js",
+  "bin": {
+    "lazypush": "lazypush-cli"
+  },
+  "files": [
+    "lazypush-cli",
+    "lazypush-setup.js",
+    "lazypush-generate.js",
+    "lazypush.sh",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "git",
+    "ai",
+    "commit",
+    "push",
+    "workflow",
+    "automation",
+    "cli",
+    "terminal",
+    "llm",
+    "openai",
+    "anthropic",
+    "gemini",
+    "grok",
+    "xai",
+    "ollama"
+  ],
+  "author": "Russell Petty",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RussellPetty/lazypush.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RussellPetty/lazypush/issues"
+  },
+  "homepage": "https://github.com/RussellPetty/lazypush#readme"
+}
